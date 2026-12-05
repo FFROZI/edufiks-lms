@@ -1,0 +1,73 @@
+<%- include('../partials/header') %>
+
+<section class="form-card">
+  <h1>Tambah Materi</h1>
+  <p>Kursus: <strong><%= course.title %></strong></p>
+
+  <form
+    id="material-form"
+    action="/admin/courses/<%= course.id %>/materials"
+    method="POST"
+    enctype="multipart/form-data"
+  >
+    <label for="title">Judul materi</label>
+    <input id="title" name="title" type="text" maxlength="200" required>
+
+    <label for="mediaType">Jenis materi</label>
+    <select id="mediaType" name="mediaType" required>
+      <option value="text">Teks</option>
+      <option value="youtube">Video YouTube</option>
+      <option value="pdf">File PDF</option>
+    </select>
+
+    <div id="text-fields">
+      <label for="content">Isi materi / keterangan</label>
+      <textarea id="content" name="content" rows="8"></textarea>
+    </div>
+
+    <div id="youtube-fields" hidden>
+      <label for="youtubeUrl">Tautan YouTube</label>
+      <input
+        id="youtubeUrl"
+        name="youtubeUrl"
+        type="url"
+        placeholder="https://www.youtube.com/watch?v=..."
+      >
+    </div>
+
+    <div id="pdf-fields" hidden>
+      <label for="pdfFile">Pilih file PDF (maksimal 10 MB)</label>
+      <input id="pdfFile" name="pdfFile" type="file" accept="application/pdf,.pdf">
+    </div>
+
+    <div class="actions">
+      <button class="button" type="submit">Simpan materi</button>
+      <a class="button secondary" href="/admin/dashboard">Batal</a>
+    </div>
+  </form>
+</section>
+
+<script>
+  const mediaType = document.querySelector('#mediaType');
+  const textFields = document.querySelector('#text-fields');
+  const youtubeFields = document.querySelector('#youtube-fields');
+  const pdfFields = document.querySelector('#pdf-fields');
+  const contentInput = document.querySelector('#content');
+  const youtubeInput = document.querySelector('#youtubeUrl');
+  const pdfInput = document.querySelector('#pdfFile');
+
+  function updateMaterialFields() {
+    textFields.hidden = mediaType.value !== 'text';
+    youtubeFields.hidden = mediaType.value !== 'youtube';
+    pdfFields.hidden = mediaType.value !== 'pdf';
+
+    contentInput.required = mediaType.value === 'text';
+    youtubeInput.required = mediaType.value === 'youtube';
+    pdfInput.required = mediaType.value === 'pdf';
+  }
+
+  mediaType.addEventListener('change', updateMaterialFields);
+  updateMaterialFields();
+</script>
+
+<%- include('../partials/footer') %>

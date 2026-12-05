@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+
+<section class="form-card narrow">
+  <h1>Register Siswa</h1>
+  <form action="/register" method="POST">
+    <label for="name">Nama</label>
+    <input id="name" name="name" type="text" maxlength="100" autocomplete="name" required>
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" maxlength="255" autocomplete="email" required>
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" minlength="6" autocomplete="new-password" required>
+
+    <label for="confirmPassword">Konfirmasi password</label>
+    <input id="confirmPassword" name="confirmPassword" type="password" minlength="6" autocomplete="new-password" required>
+
+    <button class="button full-width" type="submit">Buat akun</button>
+  </form>
+  <p>Sudah punya akun? <a href="/login">Login</a>.</p>
+</section>
+
+<%- include('partials/footer') %>

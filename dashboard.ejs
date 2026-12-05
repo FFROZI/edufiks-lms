@@ -1,0 +1,46 @@
+<%- include('../partials/header') %>
+
+<h1>Dashboard Siswa</h1>
+<p>Halo, <strong><%= currentUser.name %></strong>. Pilih kursus untuk mulai belajar.</p>
+
+<section>
+  <h2>Kursus yang tersedia</h2>
+  <% if (courses.length) { %>
+    <div class="course-grid">
+      <% courses.forEach(course => { %>
+        <article class="card">
+          <h3><%= course.title %></h3>
+          <p class="preserve-lines"><%= course.description %></p>
+          <% if (course.enrolled) { %>
+            <a class="button secondary" href="/courses/<%= course.id %>">Buka kursus</a>
+          <% } else { %>
+            <form action="/courses/<%= course.id %>/enroll" method="POST">
+              <button class="button" type="submit">Daftar Kursus</button>
+            </form>
+          <% } %>
+        </article>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p>Belum ada kursus tersedia.</p>
+  <% } %>
+</section>
+
+<section>
+  <h2>Kursus yang diikuti</h2>
+  <% if (enrolledCourses.length) { %>
+    <div class="course-grid">
+      <% enrolledCourses.forEach(course => { %>
+        <article class="card">
+          <h3><%= course.title %></h3>
+          <p class="preserve-lines"><%= course.description %></p>
+          <a class="button secondary" href="/courses/<%= course.id %>">Lihat materi</a>
+        </article>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p>Anda belum mengikuti kursus.</p>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

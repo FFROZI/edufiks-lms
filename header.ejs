@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | EduFiks</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="<%= currentUser ? (currentUser.role === 'admin' ? '/admin/dashboard' : '/dashboard') : '/login' %>">
+      <img src="/images/logo.jfif" alt="EduFiks" class="brand-logo">
+    </a>
+
+    <nav class="header-nav" aria-label="Menu utama">
+      <% if (currentUser) { %>
+        <div class="profile-card">
+          <span class="profile-avatar" aria-hidden="true">
+            <%= String(currentUser.name || 'User')
+              .trim()
+              .split(/\s+/)
+              .slice(0, 2)
+              .map(word => word.charAt(0))
+              .join('')
+              .toUpperCase() %>
+          </span>
+          <span class="profile-info">
+            <span class="profile-name"><%= currentUser.name %></span>
+            <span class="profile-role">
+              <%= currentUser.role === 'admin' ? 'Administrator' : 'Siswa' %>
+            </span>
+          </span>
+        </div>
+
+        <% if (currentUser.role === 'admin') { %>
+          <a class="header-menu-card" href="/admin/dashboard">
+            <span class="menu-icon" aria-hidden="true">⌂</span>
+            <span>Dashboard Admin</span>
+          </a>
+        <% } else { %>
+          <a class="header-menu-card" href="/dashboard">
+            <span class="menu-icon" aria-hidden="true">⌂</span>
+            <span>Dashboard</span>
+          </a>
+        <% } %>
+
+        <form class="header-logout-form" action="/logout" method="POST">
+          <button class="header-logout" type="submit">
+            <span class="menu-icon" aria-hidden="true">↪</span>
+            <span>Logout</span>
+          </button>
+        </form>
+      <% } else { %>
+        <a class="header-menu-card" href="/login">
+          <span class="menu-icon" aria-hidden="true">↪</span>
+          <span>Login</span>
+        </a>
+        <a class="header-menu-card header-register" href="/register">
+          <span class="menu-icon" aria-hidden="true">＋</span>
+          <span>Daftar</span>
+        </a>
+      <% } %>
+    </nav>
+  </header>
+
+  <main class="container">
+    <%- include('./flash') %>

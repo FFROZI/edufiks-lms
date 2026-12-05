@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+
+<section class="form-card">
+  <h1><%= course ? 'Edit Kursus' : 'Tambah Kursus' %></h1>
+  <form action="<%= course ? `/admin/courses/${course.id}/edit` : '/admin/courses' %>" method="POST">
+    <label for="title">Judul</label>
+    <input id="title" name="title" type="text" maxlength="200"
+           value="<%= course ? course.title : '' %>" required>
+
+    <label for="description">Deskripsi</label>
+    <textarea id="description" name="description" rows="6" required><%= course ? course.description : '' %></textarea>
+
+    <div class="actions">
+      <button class="button" type="submit"><%= course ? 'Simpan perubahan' : 'Buat kursus' %></button>
+      <a class="button secondary" href="/admin/dashboard">Batal</a>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

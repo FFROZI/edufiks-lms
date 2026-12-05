@@ -1,0 +1,120 @@
+<%- include('../partials/header') %>
+
+<a href="/dashboard">&larr; Kembali ke dashboard</a>
+
+<%
+  const courseProgress = progress || {
+    completed: 0,
+    total: 0,
+    percentage: 0,
+    isComplete: false
+  };
+%>
+
+<section class="card course-detail">
+  <h1><%= course.title %></h1>
+  <p class="preserve-lines"><%= course.description %></p>
+
+  <% if (!enrolled) { %>
+    <div class="alert info">
+      Daftar kursus ini dari dashboard untuk mengakses materi.
+    </div>
+  <% } else { %>
+    <div class="course-progress">
+      <div class="course-progress-heading">
+        <h2>Progres belajar</h2>
+
+        <% if (courseProgress.isComplete) { %>
+          <span class="badge">Kursus Selesai</span>
+        <% } %>
+      </div>
+
+      <div
+        class="progress-track"
+        role="progressbar"
+        aria-label="Progres kursus <%= course.title %>"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="<%= courseProgress.percentage %>"
+      >
+        <div
+          class="progress-fill"
+          style="width: <%= courseProgress.percentage %>%"
+        ></div>
+      </div>
+
+      <p class="progress-text">
+        <%= courseProgress.completed %> dari <%= courseProgress.total %> materi selesai
+        (<%= courseProgress.percentage %>%)
+      </p>
+    </div>
+  <% } %>
+</section>
+
+<section>
+  <h2>Materi kursus</h2>
+
+  <% if (!enrolled) { %>
+    <p>Materi tersedia setelah Anda mendaftar kursus.</p>
+  <% } else if (materials.length) { %>
+    <% materials.forEach(material => { %>
+      <article class="card material-card">
+        <div class="material-heading">
+          <h3><%= material.title %></h3>
+
+          <% if (material.completed) { %>
+            <span class="badge">Selesai</span>
+          <% } %>
+        </div>
+
+        <% if (material.content) { %>
+          <p class="preserve-lines"><%= material.content %></p>
+        <% } %>
+
+        <% if (material.media_type === 'youtube') { %>
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/<%= encodeURIComponent(material.media_value) %>"
+              title="<%= material.title %>"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+        <% } else if (material.media_type === 'pdf') { %>
+          <a
+            class="button secondary"
+            href="/materials/<%= material.id %>/pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Buka PDF
+          </a>
+        <% } %>
+
+        <form
+          class="material-progress-form"
+          action="/materials/<%= material.id %>/progress"
+          method="POST"
+        >
+          <% if (material.completed) { %>
+            <input type="hidden" name="action" value="undo">
+            <button class="button danger" type="submit">
+              Batalkan selesai
+            </button>
+          <% } else { %>
+            <input type="hidden" name="action" value="complete">
+            <button class="button secondary" type="submit">
+              Tandai selesai
+            </button>
+          <% } %>
+        </form>
+      </article>
+    <% }) %>
+  <% } else { %>
+    <p>Belum ada materi untuk kursus ini.</p>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

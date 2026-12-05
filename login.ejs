@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+
+<section class="form-card narrow">
+  <h1>Login</h1>
+  <form action="/login" method="POST">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+    <button class="button full-width" type="submit">Login</button>
+  </form>
+  <p>Belum punya akun? <a href="/register">Daftar di sini</a>.</p>
+</section>
+
+<%- include('partials/footer') %>
